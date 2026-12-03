@@ -1,5 +1,8 @@
 # AI NPC 推理游戏 · 配置驱动的 Agent Runtime
 
+> **在线体验**：https://wangsheng-agent.vercel.app
+> **仓库**：https://github.com/zhixing-dev/wangsheng-agent
+
 一个**配置驱动**的 AI NPC 推理游戏 —— 也是米哈游「游戏 AI Agent 研发」岗位的简历项目。
 
 不是聊天机器人：三个 NPC 各有隐藏目标、私有信息、绝对不能说的红线，以及**只有被戳中才会松口**的破防条件。
