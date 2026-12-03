@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="钟离">
+  <defs>
+    <radialGradient id="z-bg" cx="50%" cy="26%" r="84%">
+      <stop offset="0%" stop-color="#6f5526"/>
+      <stop offset="56%" stop-color="#2f2413"/>
+      <stop offset="100%" stop-color="#120d06"/>
+    </radialGradient>
+    <linearGradient id="z-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4e0b4"/>
+      <stop offset="100%" stop-color="#8a6a2c"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="100" fill="url(#z-bg)"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="url(#z-ring)" stroke-width="2" opacity="0.62"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#f4e0b4" stroke-width="1" opacity="0.14"/>
+
+  <g fill="none" stroke="#f4e0b4" stroke-width="1.6" opacity="0.4">
+    <path d="M46 44 L54 34 L62 44 L54 54 Z"/>
+    <path d="M138 44 L146 34 L154 44 L146 54 Z"/>
+  </g>
+
+  <text x="100" y="96" text-anchor="middle" dominant-baseline="central"
+        font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="86" font-weight="700"
+        fill="#fbf1dc" opacity="0.95">钟</text>
+  <text x="100" y="156" text-anchor="middle" dominant-baseline="central"
+        font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="13"
+        letter-spacing="6" fill="#e0c48d" opacity="0.62">账房</text>
+</svg>

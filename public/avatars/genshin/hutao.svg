@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="胡桃">
+  <defs>
+    <radialGradient id="h-bg" cx="50%" cy="26%" r="84%">
+      <stop offset="0%" stop-color="#7d2424"/>
+      <stop offset="56%" stop-color="#3b1111"/>
+      <stop offset="100%" stop-color="#160707"/>
+    </radialGradient>
+    <linearGradient id="h-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d6a8"/>
+      <stop offset="100%" stop-color="#a83232"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="100" fill="url(#h-bg)"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="url(#h-ring)" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="80" fill="none" stroke="#f0d6a8" stroke-width="1" opacity="0.14"/>
+
+  <g fill="#f3c9c9" opacity="0.45">
+    <circle cx="46" cy="54" r="3.4"/>
+    <circle cx="154" cy="62" r="2.4"/>
+    <circle cx="149" cy="148" r="3"/>
+    <circle cx="53" cy="141" r="2"/>
+  </g>
+
+  <text x="100" y="96" text-anchor="middle" dominant-baseline="central"
+        font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="86" font-weight="700"
+        fill="#f7e8d9" opacity="0.95">胡</text>
+  <text x="100" y="156" text-anchor="middle" dominant-baseline="central"
+        font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="13"
+        letter-spacing="6" fill="#e8b9a0" opacity="0.62">堂主</text>
+</svg>
