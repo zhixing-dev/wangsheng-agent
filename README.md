@@ -1,6 +1,6 @@
 # AI NPC 推理游戏 · 配置驱动的 Agent Runtime
 
-> **在线体验**：https://wangsheng-agent.vercel.app
+> **在线体验**：https://wangsheng.tech （域名会 308 跳到 www，两个地址都能打开）
 > **仓库**：https://github.com/zhixing-dev/wangsheng-agent
 
 一个**配置驱动**的 AI NPC 推理游戏 —— 也是米哈游「游戏 AI Agent 研发」岗位的简历项目。
