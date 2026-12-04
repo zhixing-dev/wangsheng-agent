@@ -621,3 +621,9 @@ body {
     height: 34px;
   }
 }
+
+.memo.cost {
+  border-color: rgba(200, 170, 110, 0.45);
+  color: #d8c9a8;
+  font-variant-numeric: tabular-nums;
+}

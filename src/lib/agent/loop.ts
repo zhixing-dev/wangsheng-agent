@@ -9,6 +9,7 @@ import type {
 } from "./types";
 import type { ChatMessage } from "../llm";
 import { streamChat } from "../llm";
+import { turnStats } from "./cost";
 import { memoryBlock, RECENT_WITH_MEMORY } from "./memory";
 import {
   crackSection,
@@ -142,13 +143,16 @@ export function buildMessages(input: TurnInput): ChatMessage[] {
 
 export interface TurnDeps {
   /** 注入点：测试里换成假模型，就不用真的调 API */
-  stream: (messages: ChatMessage[]) => AsyncGenerator<string, void, unknown>;
+  stream: (
+    messages: ChatMessage[],
+    onUsage?: (usage: { prompt: number; completion: number }) => void,
+  ) => AsyncGenerator<string, void, unknown>;
   /** 注入点：动作解析 */
   act: (playerText: string, scene: SceneConfig) => Promise<Action>;
 }
 
 export const defaultDeps: TurnDeps = {
-  stream: (messages) => streamChat(messages),
+  stream: (messages, onUsage) => streamChat(messages, { onUsage }),
   act: (playerText, scene) => parseAction(playerText, scene, defaultParseDeps),
 };
 
@@ -190,22 +194,39 @@ export async function* runTurn(
 
   const base: TurnInput = { ...input, action, phase, shown };
 
+  // 用量累计：主回复 + 守卫重写，两笔都算进这一轮的成本
+  const usage = { prompt: 0, completion: 0 };
+  const onUsage = (u: { prompt: number; completion: number }) => {
+    usage.prompt += u.prompt;
+    usage.completion += u.completion;
+  };
+  const startedAt = Date.now();
+
   let text = "";
-  for await (const chunk of deps.stream(buildMessages(base))) {
+  for await (const chunk of deps.stream(buildMessages(base), onUsage)) {
     text += chunk;
     yield { t: "delta", v: chunk };
   }
 
   const verdict = scanReply(text, input.npc, shown);
-  if (verdict.ok) return;
+  if (!verdict.ok) {
+    // 踩红线了：压着温度重写一遍，还不过就换成兜底台词
+    const retry = await collect(
+      deps.stream(buildMessages({ ...base, guard: verdict.violations }), onUsage),
+    );
+    const second = scanReply(retry, input.npc, shown);
+    yield { t: "replace", v: second.ok ? retry : fallbackReply(input.npc) };
+  }
 
-  // 踩红线了：压着温度重写一遍，还不过就换成兜底台词
-  const retry = await collect(
-    deps.stream(buildMessages({ ...base, guard: verdict.violations })),
-  );
-  const second = scanReply(retry, input.npc, shown);
-
-  yield { t: "replace", v: second.ok ? retry : fallbackReply(input.npc) };
+  const model = process.env.LLM_MODEL ?? "deepseek-chat";
+  const stats = turnStats(model, usage, Date.now() - startedAt);
+  yield {
+    t: "usage",
+    prompt: stats.prompt,
+    completion: stats.completion,
+    costCny: stats.costCny,
+    latencyMs: stats.latencyMs,
+  };
 }
 
 export type { ParseDeps };

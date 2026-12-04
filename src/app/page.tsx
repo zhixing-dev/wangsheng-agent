@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { shouldDistill } from "@/lib/agent/memory";
+import { formatCost } from "@/lib/agent/cost";
 import type {
   Action,
   AgentEvent,
@@ -96,6 +97,14 @@ export default function Page() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [report, setReport] = useState<JudgeReport | null>(null);
   const [judging, setJudging] = useState(false);
+  const [totals, setTotals] = useState({
+    turns: 0,
+    prompt: 0,
+    completion: 0,
+    costCny: 0,
+    latencySum: 0,
+  });
+  const [last, setLast] = useState<{ latencyMs: number; costCny: number } | null>(null);
   const bottom = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -224,7 +233,17 @@ export default function Page() {
           patchLastNpc(npcId, acc);
           return;
         }
-        if (event.t === "error") {
+        if (event.t === "usage") {
+          setTotals((prev) => ({
+            turns: prev.turns + 1,
+            prompt: prev.prompt + event.prompt,
+            completion: prev.completion + event.completion,
+            costCny: prev.costCny + event.costCny,
+            latencySum: prev.latencySum + event.latencyMs,
+          }));
+          setLast(event);
+          return;
+        }        if (event.t === "error") {
           setError(event.v);
         }
       };
@@ -307,6 +326,16 @@ export default function Page() {
         {memory.summary && (
           <span className="memo" title={memory.summary}>
             记忆 · 已压缩 {memory.summaryUpTo} 条
+          </span>
+        )}
+        {totals.turns > 0 && (
+          <span
+            className="memo cost"
+            title={`累计输入 ${totals.prompt} tokens，输出 ${totals.completion} tokens`}
+          >
+            {totals.turns} 轮 · {(totals.prompt + totals.completion).toLocaleString()} tok ·{" "}
+            {formatCost(totals.costCny)} · 均 {(totals.latencySum / totals.turns / 1000).toFixed(2)}s
+            {last ? `（上一轮 ${formatCost(last.costCny)} / ${(last.latencyMs / 1000).toFixed(2)}s）` : ""}
           </span>
         )}
       </header>

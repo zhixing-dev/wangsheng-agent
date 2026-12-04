@@ -13,6 +13,8 @@ export interface LlmCallOptions {
   temperature?: number;
   maxTokens?: number;
   signal?: AbortSignal;
+  /** 流结束时回调真实 token 用量（DeepSeek/OpenAI 兼容接口在最后一个 chunk 里给） */
+  onUsage?: (usage: { prompt: number; completion: number }) => void;
 }
 
 function readConfig() {
@@ -42,6 +44,8 @@ export async function* streamChat(
       temperature: options.temperature ?? 0.9,
       max_tokens: options.maxTokens ?? 300,
       stream: true,
+      // 让服务端在最后一个 chunk 附带真实用量，成本统计靠它
+      stream_options: { include_usage: true },
     }),
     signal: options.signal,
   });
@@ -71,7 +75,14 @@ export async function* streamChat(
       try {
         const json = JSON.parse(payload) as {
           choices?: { delta?: { content?: string } }[];
+          usage?: { prompt_tokens?: number; completion_tokens?: number };
         };
+        if (json.usage && options.onUsage) {
+          options.onUsage({
+            prompt: json.usage.prompt_tokens ?? 0,
+            completion: json.usage.completion_tokens ?? 0,
+          });
+        }
         const delta = json.choices?.[0]?.delta?.content;
         if (delta) yield delta;
       } catch {

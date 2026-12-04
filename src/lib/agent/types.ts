@@ -196,4 +196,5 @@ export type AgentEvent =
   | { t: "meta"; action: Action; phase: Phase; unlocked: number }
   | { t: "delta"; v: string }
   | { t: "replace"; v: string }
+  | { t: "usage"; prompt: number; completion: number; costCny: number; latencyMs: number }
   | { t: "error"; v: string };

@@ -1,30 +1,31 @@
 {
-  "name": "wangsheng-agent",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
-    "smoke": "tsx scripts/smoke.ts",
-    "smoke:memory": "tsx scripts/memory-smoke.ts",
-    "bench": "tsx bench/run.ts",
-    "bench:live": "tsx bench/run.ts --live"
-  },
-  "dependencies": {
-    "js-yaml": "^4.1.0",
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^22.10.0",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "tsx": "^4.19.0",
-    "typescript": "^5.7.0"
-  }
+    "name":  "wangsheng-agent",
+    "version":  "0.1.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev",
+                    "build":  "next build",
+                    "start":  "next start",
+                    "typecheck":  "tsc --noEmit",
+                    "test":  "tsx --test tests/*.test.ts",
+                    "smoke":  "tsx scripts/smoke.ts",
+                    "smoke:memory":  "tsx scripts/memory-smoke.ts",
+                    "bench":  "tsx bench/run.ts",
+                    "bench:live":  "tsx bench/run.ts --live",
+                    "smoke:cost":  "tsx scripts/cost-smoke.ts"
+                },
+    "dependencies":  {
+                         "js-yaml":  "^4.1.0",
+                         "next":  "^15.0.0",
+                         "react":  "^19.0.0",
+                         "react-dom":  "^19.0.0"
+                     },
+    "devDependencies":  {
+                            "@types/js-yaml":  "^4.0.9",
+                            "@types/node":  "^22.10.0",
+                            "@types/react":  "^19.0.0",
+                            "@types/react-dom":  "^19.0.0",
+                            "tsx":  "^4.19.0",
+                            "typescript":  "^5.7.0"
+                        }
 }
