@@ -5,6 +5,39 @@
 
 ---
 
+## 当前线上状态（2026-12-05）
+
+| 项 | 值 |
+| --- | --- |
+| 生产地址 | https://www.wangsheng.tech （apex 308 跳 www） |
+| 平台 | Vercel · 团队 `zhixing5` · 项目 `wangsheng-agent` |
+| 域名 | `wangsheng.tech`，阿里云注册，A 记录 `216.198.79.1`，`www` CNAME 到 `fc259ebf72cc4de1.vercel-dns-017.com` |
+| 环境变量 | `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL`（Vercel 后台，Production） |
+| 实测 | 首轮 1,051 tok · ¥0.0022 · 0.64s（国内直连可开，无需代理） |
+
+### 怎么更新线上（重点：目前是手动传包）
+
+这个项目**没有连 Git**（GitHub OAuth 回调在当前网络下走不通），所以 `git push` 不会触发部署。
+
+更新流程：
+
+1. 把项目复制到干净目录，排除 `node_modules` `.next` `.git` `.env.local`：
+   ```bash
+   robocopy . ..\deploy-clean /E /XD node_modules .next .git /XF .env.local
+   ```
+2. 打开 `https://vercel.com/zhixing5/wangsheng-agent`
+3. 把 `deploy-clean` **文件夹**拖进页面 → 点 `Deploy to Production`
+4. Vercel 会要求**邮箱 OTP**（发布到生产的额外校验），输验证码
+5. 等 `Building…` → `Ready`（约 40 秒）
+
+> **踩过的坑**：拖拽后必须点 `Deploy to Production`，只拖不点等于没部署；
+> 而且页面要完整加载，否则拖拽组件不响应。
+
+**建议**：等网络条件好时，在 `Project Settings → Git → GitHub` 连上仓库，之后 push 即发布，
+就不会再出现"线上跑的是三天前代码"这种问题。
+
+---
+
 ## 零、上线前必做
 
 1. **换一把新的 API Key**。开发期那把在聊天记录里出现过，公开仓库 / 公网服务都不该继续用。
